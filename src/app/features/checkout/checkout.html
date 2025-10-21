@@ -1,0 +1,73 @@
+<section class="signUp w-[50%] mx-auto p-4 my-10 bg-gray-50 border border-rounded-md shadow border-gray-100">
+<h1 class="text-4xl text-center my-3 text-green-700">Payment Now</h1>
+<form  [formGroup]="checkOutForm" (ngSubmit)="submitData()">
+
+<div class="relative mb-3">
+    <input type="text" id="details"
+    formControlName="details"
+     class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " />
+    <label for="details" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">details</label>
+</div>
+
+@if (checkOutForm.get('details')?.errors && checkOutForm.get('details')?.touched) {
+    @if (checkOutForm.get('details')?.getError('required')) {
+        <p class="text-red-700">details is Required</p>
+    }
+    
+}
+
+
+
+
+
+<div class="relative mb-3">
+    <input type="tel" id="phone"
+    formControlName="phone"
+     class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " />
+    <label for="phone" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">phone</label>
+</div>
+
+@if (checkOutForm.get('phone')?.errors && checkOutForm.get('phone')?.touched) {
+    @if (checkOutForm.get('phone')?.getError('required')) {
+        <p class="text-red-700">phone is Required</p>
+    }
+    
+}
+
+
+<div class="relative mb-3">
+    <input type="text" id="city"
+    formControlName="city"
+     class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " />
+    <label for="city" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">city</label>
+</div>
+
+@if (checkOutForm.get('city')?.errors && checkOutForm.get('city')?.touched) {
+    @if (checkOutForm.get('city')?.getError('required')) {
+        <p class="text-red-700">city is Required</p>
+    }
+    
+}
+
+
+<p class="text-red-700">{{errorMsg}}</p>
+<button 
+  type="submit"
+  [disabled]="checkOutForm.invalid"
+  class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+>
+@if (isLoading) {
+    <i class="fas fa-spinner "></i>
+}
+  Pay Now
+</button>
+<div>
+</div>
+
+
+
+</form>
+
+</section>
+
+

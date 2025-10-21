@@ -1,0 +1,64 @@
+<section class="signUp w-[50%] mx-auto p-4 my-10 bg-gray-50 border border-rounded-md shadow border-gray-100">
+<h1 class="text-4xl text-center my-3 text-green-700">Login Now</h1>
+<form  [formGroup]="loginForm" (ngSubmit)="submitData()">
+
+<div class="relative mb-3">
+    <input type="email" id="UserEmail"
+    formControlName="email"
+     class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " />
+    <label for="UserEmail" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email</label>
+</div>
+
+@if (loginForm.get('email')?.errors && loginForm.get('email')?.touched) {
+    @if (loginForm.get('email')?.getError('required')) {
+        <p class="text-red-700">Email is Required</p>
+    }
+    @if (loginForm.get('email')?.getError('email')) {
+        <p class="text-red-700">Enter A valid Email</p>
+}
+    
+}
+
+
+<div class="relative mb-3">
+    <input type="password" id="UserPassword"
+    formControlName="password"
+     class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " />
+    <label for="UserPassword" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Password</label>
+</div>
+
+@if (loginForm.get('password')?.errors && loginForm.get('password')?.touched) {
+    @if (loginForm.get('password')?.getError('required')) {
+        <p class="text-red-700">password is Required</p>
+    }
+    @if (loginForm.get('password')?.getError('pattern')) {
+        <p class="text-red-700">Enter A valid password</p>
+}
+    
+}
+
+
+
+
+
+<p class="text-red-700">{{errorMsg}}</p>
+<button 
+  type="submit"
+  [disabled]="loginForm.invalid"
+  class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+>
+@if (isLoading) {
+    <i class="fas fa-spinner "></i>
+}
+  login
+</button>
+<div>
+    <a class="text-green-700 underline" routerLink="/resetPassword">Forget Password ...?</a>
+</div>
+
+
+
+</form>
+
+</section>
+
